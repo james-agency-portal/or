@@ -31,7 +31,7 @@ It gives one tab per group plus a whole-board tab, and for each it shows:
 - a recommended adspend and management figure per campaign. New campaigns get the forecast management and the rest of their payment as adspend. Campaigns already set are left alone. Only after someone clicks Re-forecast are they changed, and then only the ones whose management is more than $75 over or under the new forecast (changeable in Settings)
 - a "what if we add more campaigns" row for planning
 
-Management is a flat fee per campaign up to a cap per group (defaults 500 and 1500, change them under Settings in the view). Groups are months, named like "November 2026".
+Management is a flat fee per campaign up to a cap per group (defaults 500 and 3000, change them under Settings in the view). Groups are months, named like "November 2026".
 
 The forecast learns only from this board. It blends a weighted average of campaign counts in earlier month groups (up to twelve months back, newer months weighing more) with this month's pace. The pace uses the Start Date of campaigns in earlier months to judge how much of a month's campaigns have usually arrived by a given day, so both parts sharpen as months are added. Campaigns that are forecast but haven't arrived count at half weight when the fee is shared out (changeable in Settings), so the view errs towards holding slightly too much management, which goes back into adspend as credit. It is saved and holds still until someone clicks **Re-forecast** on the group, so recommendations don't shift every time a campaign is added. Re-forecasting is meant for emergencies: the button stays quiet, and the view only prompts for it when the month has gone well off the original forecast (out by a campaign and a half or more).
 

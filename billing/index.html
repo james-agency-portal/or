@@ -116,7 +116,7 @@ tfoot td{font-weight:600;background:#fafaf8}
 
 var DEFAULTS = {
   feePerCampaign: 500,      // management fee charged per campaign
-  feeCap: 1500,             // most management we take per group, however many campaigns run
+  feeCap: 3000,             // most management we take per group, however many campaigns run
   spendBoardId: "18424974331", // board with live Meta spend, matched to this board by campaign name
   expectedCampaigns: "",    // campaigns expected per month; blank = work it out from past months and the current pace
   hedge: 50,                // % weight given to campaigns that are forecast but haven't arrived yet
@@ -124,11 +124,17 @@ var DEFAULTS = {
 };
 var SETTINGS_KEY = "billing-view-settings-v1";
 
+var OLD_FEE_CAP = 1500;   // the default cap before it was raised
 function loadSettings() {
-  try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}")); }
-  catch (e) { return Object.assign({}, DEFAULTS); }
+  try {
+    var saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") || {};
+    // Saving Settings stores every field, so a browser that saved before the cap went up
+    // still holds the old default. Move it on once; a cap typed in after that is kept as is.
+    if (saved.capDefault !== DEFAULTS.feeCap && saved.feeCap === OLD_FEE_CAP) delete saved.feeCap;
+    return Object.assign({}, DEFAULTS, saved);
+  } catch (e) { return Object.assign({}, DEFAULTS); }
 }
-function saveSettings(s) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch (e) {} }
+function saveSettings(s) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(Object.assign({}, s, { capDefault: DEFAULTS.feeCap }))); } catch (e) {} }
 
 /* Column titles we look for (case-insensitive). First match wins. */
 var COLS = {
